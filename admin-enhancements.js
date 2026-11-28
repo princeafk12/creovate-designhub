@@ -17,6 +17,24 @@
     node.classList.toggle('is-error', error);
   };
   const contentDefaults = {
+    hero_title: 'Good design for your business.',
+    hero_copy: 'Choose a design service. Tell us what you need. Send your brief on WhatsApp. We will confirm the price and how to pay before we start.',
+    services_heading: 'Choose a service. See the price.',
+    services_intro: 'Pick a service below to see what you get, the price, and how long it takes. Send us a brief when you are ready.',
+    brief_heading: 'Tell us what design you need.',
+    brief_intro: 'Choose a service and fill in this short form. It will open WhatsApp with your details. We will confirm the price and payment there.',
+    portfolio_heading: 'See our work.',
+    portfolio_intro: 'Look through our logos, flyers, social posts, and other designs.',
+    footer_tagline: 'We make clear, useful designs for businesses.',
+    whatsapp_url: 'https://wa.me/2348084002972',
+    portfolio_url: 'https://creovate-designhub.pages.dev/portfolio.html',
+    facebook_url: 'https://web.facebook.com/creovatehq7',
+    youtube_url: 'https://www.youtube.com/@creovatedigitalspace',
+    x_url: 'https://x.com/creovate123',
+    instagram_url: 'https://instagram.com/creovatehq',
+    contact_email: 'olanitealabij2023@gmail.com'
+  };
+  const oldContentDefaults = {
     hero_title: 'Professional design, delivered in 24 hours.',
     hero_copy: 'Logos, flyers, social posts, business cards and full brand kits for businesses that want to look the part, at prices that make sense.',
     services_heading: 'Clear pricing. Useful deliverables.',
@@ -25,14 +43,7 @@
     brief_intro: 'Fill in this short brief and it will open in WhatsApp as one clear message. Include the look, wording, colours and references you have in mind so we can understand the job before we reply.',
     portfolio_heading: 'See real designs in our full portfolio.',
     portfolio_intro: 'Browse logos, flyers, social posts and brand work in the CREOVATE portfolio.',
-    footer_tagline: 'Premium design for businesses that want to look the part.',
-    whatsapp_url: 'https://wa.me/2348084002972',
-    portfolio_url: 'https://creovate-designhub.pages.dev/portfolio.html',
-    facebook_url: 'https://web.facebook.com/creovatehq7',
-    youtube_url: 'https://www.youtube.com/@creovatedigitalspace',
-    x_url: 'https://x.com/creovate123',
-    instagram_url: 'https://instagram.com/creovatehq',
-    contact_email: 'olanitealabij2023@gmail.com'
+    footer_tagline: 'Premium design for businesses that want to look the part.'
   };
 
   const [{data: settings}, {data: services, error: servicesError}] = await Promise.all([
@@ -43,7 +54,8 @@
     const savedContent = settings.content && typeof settings.content === 'object' ? settings.content : {};
     document.querySelectorAll('[data-content-field]').forEach(field => {
       const key = field.dataset.contentField;
-      field.value = savedContent[key] ?? contentDefaults[key] ?? '';
+      const savedValue = savedContent[key];
+      field.value = savedValue === oldContentDefaults[key] ? contentDefaults[key] : (savedValue ?? contentDefaults[key] ?? '');
     });
   }
   const editor = document.querySelector('#services-editor');
@@ -160,11 +172,12 @@
   const portfolioForm = document.querySelector('#portfolio-upload-form');
   const portfolioList = document.querySelector('#portfolio-admin-list');
   const portfolioPlaceholder = 'portfolio/placeholder.svg';
-  const portfolioRequest = async (method = 'GET', payload) => {
+  const portfolioRequest = async (method = 'GET', payload, itemId) => {
     const {data: sessionData} = await db.auth.getSession();
     const token = sessionData.session?.access_token;
     if (!token) throw new Error('Your administrator session has expired. Log in again.');
-    const response = await fetch('/api/admin/portfolio', {
+    const url = itemId ? `/api/admin/portfolio/${encodeURIComponent(itemId)}` : '/api/admin/portfolio';
+    const response = await fetch(url, {
       method,
       headers: {authorization: `Bearer ${token}`, ...(payload ? {'content-type': 'application/json'} : {})},
       ...(payload ? {body: JSON.stringify(payload)} : {}),
@@ -179,11 +192,51 @@
     portfolioList.innerHTML = '<p>Loading uploaded portfolio pieces…</p>';
     try {
       const {items = []} = await portfolioRequest();
-      portfolioList.innerHTML = items.length ? items.map(item => `<article class="portfolio-admin-item"><img src="${escape(item.image_url || portfolioPlaceholder)}" alt=""><div><strong>${escape(item.title)}</strong><span>${escape(item.category || 'Other')}</span><small>${item.published ? 'Published' : 'Hidden'} · ${escape(formatDate(item.created_at))}</small></div></article>`).join('') : '<p>No uploaded portfolio pieces yet.</p>';
+      portfolioList.innerHTML = items.length ? items.map(item => `<article class="portfolio-admin-item" data-portfolio-item-id="${escape(item.id)}"><img src="${escape(item.image_url || portfolioPlaceholder)}" alt=""><div><form class="portfolio-title-form" data-portfolio-title-form><label>Piece name<input data-portfolio-title type="text" maxlength="100" required value="${escape(item.title)}"></label><div class="portfolio-admin-actions"><button class="button button-dark" type="submit">Save name</button><button class="portfolio-admin-delete" type="button" data-delete-portfolio>Delete piece</button></div><span class="portfolio-item-status" role="status" aria-live="polite"></span></form><span>${escape(item.category || 'Other')}</span><small>${item.published ? 'Published' : 'Hidden'} · ${escape(formatDate(item.created_at))}</small></div></article>`).join('') : '<p>No uploaded portfolio pieces yet.</p>';
     } catch (error) {
       portfolioList.innerHTML = `<p class="form-status is-error">${escape(error.message || 'Could not load portfolio pieces.')}</p>`;
     }
   };
+  portfolioList?.addEventListener('submit', async event => {
+    const form = event.target.closest('[data-portfolio-title-form]');
+    if (!form) return;
+    event.preventDefault();
+    const card = form.closest('[data-portfolio-item-id]');
+    const itemId = card?.dataset.portfolioItemId;
+    const titleInput = form.querySelector('[data-portfolio-title]');
+    const status = form.querySelector('.portfolio-item-status');
+    const button = form.querySelector('button[type="submit"]');
+    const title = titleInput?.value.trim() || '';
+    if (!itemId || !title) { if (status) status.textContent = 'Enter a name first.'; return; }
+    if (button) button.disabled = true;
+    if (status) { status.textContent = 'Saving name…'; status.classList.remove('is-error'); }
+    try {
+      await portfolioRequest('PATCH', {title}, itemId);
+      if (status) status.textContent = 'Name saved.';
+    } catch (error) {
+      if (status) { status.textContent = error.message || 'Name could not be saved.'; status.classList.add('is-error'); }
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+  portfolioList?.addEventListener('click', async event => {
+    const button = event.target.closest('[data-delete-portfolio]');
+    if (!button) return;
+    const card = button.closest('[data-portfolio-item-id]');
+    const itemId = card?.dataset.portfolioItemId;
+    const title = card?.querySelector('[data-portfolio-title]')?.value.trim() || 'this piece';
+    if (!itemId || !window.confirm(`Delete “${title}” from the public portfolio? This cannot be undone.`)) return;
+    button.disabled = true;
+    try {
+      await portfolioRequest('DELETE', undefined, itemId);
+      card.remove();
+      setStatus('#portfolio-upload-status', `Deleted “${title}” from the portfolio.`);
+      if (!portfolioList.querySelector('[data-portfolio-item-id]')) portfolioList.innerHTML = '<p>No uploaded portfolio pieces yet.</p>';
+    } catch (error) {
+      button.disabled = false;
+      setStatus('#portfolio-upload-status', error.message || 'Portfolio piece could not be deleted.', true);
+    }
+  });
   portfolioForm?.addEventListener('submit', async event => {
     event.preventDefault();
     const title = document.querySelector('#portfolio-title')?.value.trim() || '';

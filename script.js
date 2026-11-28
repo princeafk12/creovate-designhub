@@ -96,7 +96,7 @@
     const rushPrice = RUSH_PRICES[selected.slug] || base;
     const current = rush.checked ? rushPrice : base;
     price.textContent = formatNaira(current);
-    priceNote.textContent = rushAvailable ? `Service price: ${formatNaira(base)}. Rush delivery total: ${formatNaira(rushPrice)}.` : 'One clear price for this service. Full payment is required before work begins.';
+    priceNote.textContent = rushAvailable ? `Service price: ${formatNaira(base)}. Fast delivery price: ${formatNaira(rushPrice)}.` : 'We start after you pay the price we confirm on WhatsApp.';
   };
 
   const applyPublicSettings = () => {

@@ -20,7 +20,7 @@
 
       const rush = card.querySelector('.rush');
       if (rush && item.rush_enabled && rushPrices[item.slug]) {
-        rush.innerHTML = `Rush total: ${formatNaira(rushPrices[item.slug])} <span>(time agreed first)</span>`;
+        rush.innerHTML = `Fast delivery price: ${formatNaira(rushPrices[item.slug])} <span>(ask us to confirm the time)</span>`;
       } else if (rush) rush.remove();
     });
   };

@@ -148,6 +148,24 @@ export async function firestoreAdminCreate({env, collection, documentId, fields}
   throw new Error(body.error?.message || `Firestore create failed (${response.status}).`);
 }
 
+export async function firestoreAdminDeleteMany({env, documents}) {
+  if (!Array.isArray(documents) || !documents.length) return;
+  const projectId = env.FIREBASE_PROJECT_ID || 'creovate-designhub';
+  const prefix = `projects/${projectId}/databases/(default)/documents`;
+  const writes = documents.map(({collection, documentId}) => ({
+    delete: `${prefix}/${collection}/${encodeURIComponent(documentId)}`,
+    currentDocument: {exists: true}
+  }));
+  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents:commit`, {
+    method: 'POST',
+    headers: {'content-type': 'application/json', authorization: `Bearer ${await adminAccessToken(env)}`},
+    body: JSON.stringify({writes})
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error?.message || `Firestore delete failed (${response.status}).`);
+  return body;
+}
+
 export async function sendEmail(env, {to, subject, html, text, idempotencyKey}) {
   if (!env.RESEND_API_KEY || !env.EMAIL_FROM) return {skipped: true};
   const response = await fetch('https://api.resend.com/emails', {
