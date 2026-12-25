@@ -1,7 +1,7 @@
 import {firebaseUser, firestoreAdminGet, firestoreAdminQuery, firestoreAdminCreate, json} from '../../_lib/firebase.js';
 
 const OWNER_EMAIL = 'olanitealabij2023@gmail.com';
-const categories = new Set(['Brand identity', 'Flyers & campaigns', 'Education', 'Digital products', 'Other']);
+const categories = new Set(['Brand identity', 'Flyers & campaigns', 'Education', 'Digital products', 'Other', 'Flyers & Advertisements', 'Logo & Brand Identity', 'Social Media Graphics', 'Business Promotional Materials']);
 const validId = value => /^[A-Za-z0-9_-]{1,128}$/.test(value || '');
 
 async function requireOwner(request, env) {
@@ -58,6 +58,9 @@ export async function onRequestPost({request, env}) {
       id,
       title,
       category,
+      projectType: ['Client work', 'Self-initiated concept'].includes(body.projectType) ? body.projectType : '',
+      description: String(body.description || '').trim().slice(0, 400),
+      objective: String(body.objective || '').trim().slice(0, 400),
       image_id: id,
       published: true,
       created_at: createdAt,
