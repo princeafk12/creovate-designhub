@@ -1,18 +1,20 @@
-import {firestoreAdminGetWithMeta, firestoreAdminCreate, firestoreAdminWrite} from '../_lib/firebase.js';
-export async function onRequestPost({env}) {
-  const day = new Date(Date.now()+3600000).toISOString().slice(0,10);
-  const collection='site_visit_days', documentId=day;
-  for(let attempt=0;attempt<5;attempt++) {
-    try {
-      const current=await firestoreAdminGetWithMeta({env,collection,documentId});
-      if(!current) {
-        const created=await firestoreAdminCreate({env,collection,documentId,fields:{day,views:1}});
-        if(!created.created) continue;
-      } else {
-        await firestoreAdminWrite({env,collection,documentId,fields:{day,views:Number(current.data.views||0)+1},currentDocument:{updateTime:current.updateTime}});
-      }
-      return new Response(null,{status:204,headers:{'cache-control':'no-store'}});
-    } catch(error) { if(attempt===4) return new Response(null,{status:503}); }
+import {recordDailyVisit} from '../_lib/firebase.js';
+
+export async function onRequestPost({request, env}) {
+  let visitorId;
+  try {
+    ({visitorId} = await request.json());
+  } catch {
+    return new Response(null, {status: 400});
   }
-  return new Response(null,{status:503});
+  if (typeof visitorId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId)) {
+    return new Response(null, {status: 400});
+  }
+  const day = new Date(Date.now() + 3600000).toISOString().slice(0, 10);
+  try {
+    await recordDailyVisit(env, day, visitorId.toLowerCase());
+    return new Response(null, {status: 204, headers: {'cache-control': 'no-store'}});
+  } catch {
+    return new Response(null, {status: 503, headers: {'cache-control': 'no-store'}});
+  }
 }
