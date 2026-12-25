@@ -13,9 +13,9 @@ export async function onRequestGet({request, env}) {
     }
 
     if (new URL(request.url).searchParams.get('view') === 'visits') {
-      const days = await firestoreAdminQuery({env, collection:'site_visit_days', limit:30, orderBy:{field:'day'}});
+      const days = await firestoreAdminQuery({env, collection:'site_unique_visit_days', limit:30, orderBy:{field:'day'}});
       const day = n => new Date(Date.now()+3600000-n*86400000).toISOString().slice(0,10);
-      const sum = n => days.filter(d=>d.day>=day(n-1)&&d.day<=day(0)).reduce((a,d)=>a+Number(d.views||0),0);
+      const sum = n => days.filter(d=>d.day>=day(n-1)&&d.day<=day(0)).reduce((a,d)=>a+Number(d.visitors||0),0);
       return json({visits:{today:sum(1),week:sum(7),month:sum(30)}});
     }
 
