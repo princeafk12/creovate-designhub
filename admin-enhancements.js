@@ -93,6 +93,24 @@
     setStatus('#content-status', result.error ? `${result.error.message} If content is missing, run phase-5-admin-content-password-migration.sql first.` : 'Website content saved. Refresh the public website to see it.', Boolean(result.error));
   });
 
+  const visitSummary = document.querySelector('#visit-summary');
+  const refreshVisits = async () => {
+    if (!visitSummary) return;
+    visitSummary.textContent = 'Loading page views…';
+    try {
+      const {data: sessionData} = await db.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error('Please log in again to see page views.');
+      const response = await fetch('/api/admin/monitoring?view=visits', {headers:{authorization:'Bearer '+token},cache:'no-store'});
+      const body = await response.json();
+      if (!response.ok || !body.visits) throw new Error('Page views could not be loaded. Try again later.');
+      const n = value => Number(value || 0).toLocaleString('en-NG');
+      visitSummary.innerHTML = '<p><strong>Today</strong> · '+n(body.visits.today)+' page views</p><p><strong>Last 7 days</strong> · '+n(body.visits.week)+' page views</p><p><strong>Last 30 days</strong> · '+n(body.visits.month)+' page views</p>';
+    } catch (error) { visitSummary.textContent = error.message; }
+  };
+  document.querySelector('#refresh-visits')?.addEventListener('click', refreshVisits);
+  refreshVisits();
+
   const renderOrders = (box, orders, error, emptyText = 'No saved orders yet.') => {
     if (!box) return;
     if (error) box.innerHTML = `<p class="form-status is-error">${escape(error.message)}</p>`;
