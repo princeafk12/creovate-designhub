@@ -160,6 +160,10 @@
   const review = document.querySelector('#brief-review-text');
   const updateReview = () => {
     if (!review) return;
+    if (status.dataset.ready) {
+      status.replaceChildren();
+      delete status.dataset.ready;
+    }
     const data = new FormData(form);
     const fields = [['Service','service'],['Name','name'],['Email','email'],['Business','business'],['Brand name','brand'],['Requested date','deadline'],['Business details','description'],['Design direction','direction'],['Approved text','copy'],['References','references']];
     Object.entries(window.CREOVATE_BRIEF_FIELDS || {}).forEach(([key,label]) => {
@@ -195,7 +199,14 @@
     const whatsappUrl = `https://wa.me/2348084002972?text=${encodeURIComponent(lines.join('\n'))}`;
     const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     if (whatsappWindow) whatsappWindow.opener = null;
-    status.textContent = 'Your brief opened in WhatsApp. Confirm the final price and payment instructions in that chat.';
+    status.textContent = 'Your brief is ready. If WhatsApp did not open, use this link. ';
+    const link = document.createElement('a');
+    link.href = whatsappUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open WhatsApp with your brief';
+    status.append(link);
+    status.dataset.ready = 'true';
   });
   window.CREOVATE_MEMBER.setup(form, gate, status);
   loadPublicSettings();

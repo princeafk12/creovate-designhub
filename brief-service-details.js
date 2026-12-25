@@ -16,6 +16,7 @@
   const update = () => {
     const slug = select.options[select.selectedIndex]?.dataset.slug;
     const active = fields[slug] || [];
+    window.CREOVATE_BRIEF_FIELDS = Object.fromEntries(active.map(([key,label]) => [key,label]));
     container.hidden = !active.length;
     container.querySelectorAll('[data-specific-field]').forEach(label => {
       const field = active.find(([key]) => key === label.dataset.specificField);

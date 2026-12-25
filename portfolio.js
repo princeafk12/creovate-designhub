@@ -83,7 +83,7 @@
       const remoteItems = (body.items || []).map(item => describe({remote: true, ...item}))
         .filter(item => item.title && item.image_url);
       if (!remoteItems.length) return;
-      items = [...remoteItems, ...staticItems];
+      items = [...remoteItems, ...staticItems.map(describe)];
       renderFilters();
       render();
     } catch (error) {
