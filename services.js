@@ -32,7 +32,7 @@
     if (!window.CREOVATE_AUTH) return;
     try {
       const {data} = await window.CREOVATE_AUTH.client().from('services').select('*').order('name');
-      if (data?.length) render(data);
+      if (data?.length) render(data.map(window.CREOVATE_PRICES.normalize));
     } catch {
       // Keep the published prices if public service data is unavailable.
     }

@@ -77,3 +77,5 @@
 .brief-service-hint p{margin:4px 0}
 .brief-service-hint a{color:#2d1457;text-decoration:underline}
 @media(max-width:760px){.service-comparison,.service-delivery,.brief-service-hints:not(:empty){padding:14px 16px}.service-card .button{width:100%;text-align:center}}
+
+.brief-review{margin:24px 0;padding:20px;border:1px solid #cfcfcf;border-radius:14px;background:#fff;color:#2d1457}.brief-review h3{margin-top:0}.brief-review pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5}.brief-review summary{cursor:pointer;font-weight:700}.brief-review p{line-height:1.5}

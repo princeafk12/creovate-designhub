@@ -46,10 +46,11 @@
     footer_tagline: 'Premium design for businesses that want to look the part.'
   };
 
-  const [{data: settings}, {data: services, error: servicesError}] = await Promise.all([
+  const [{data: settings}, {data: savedServices, error: servicesError}] = await Promise.all([
     db.from('site_settings').select('*').eq('id', 1).maybeSingle(),
     db.from('services').select('*').order('name')
   ]);
+  const services = (savedServices || []).map(window.CREOVATE_PRICES.normalize);
   if (settings) {
     const savedContent = settings.content && typeof settings.content === 'object' ? settings.content : {};
     document.querySelectorAll('[data-content-field]').forEach(field => {

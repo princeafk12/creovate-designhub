@@ -81,6 +81,8 @@
   const updateQuote = () => {
     const selected = selectedService();
     if (!selected) {
+      const summary = document.querySelector("#brief-package");
+      if (summary) summary.textContent = "Choose a service to see its files and delivery time.";
       price.textContent = 'Choose a service';
       priceNote.textContent = 'One clear price for each service. Full payment is required before work begins.';
       rush.checked = false;
@@ -88,6 +90,9 @@
       rushOption.classList.remove('is-available');
       return;
     }
+    const pack = window.CREOVATE_PRICES.packages[selected.slug];
+    const summary = document.querySelector("#brief-package");
+    if (summary && pack) summary.textContent = selected.name+" · "+formatNaira(selected.launch_price)+" · "+(selected.delivery_time || pack.time)+" after payment and materials. "+pack.files;
     const base = Number(selected.launch_price);
     const rushAvailable = Boolean(selected.rush_enabled && RUSH_PRICES[selected.slug]);
     rush.disabled = !rushAvailable;
@@ -137,7 +142,7 @@
         db.from('services').select('*').order('name')
       ]);
       if (settingsData) settings = {...settings, ...settingsData};
-      if (servicesData?.length) services = servicesData;
+      if (servicesData?.length) services = servicesData.map(window.CREOVATE_PRICES.normalize);
       applyPublicSettings();
       applySiteContent(settings.content || {});
     } catch (error) { /* Static fallback remains usable if the database is not configured yet. */ }
@@ -152,6 +157,16 @@
   }
   updateQuote();
 
+  const review = document.querySelector('#brief-review-text');
+  const updateReview = () => {
+    if (!review) return;
+    const data = new FormData(form);
+    const fields = [['Service','service'],['Name','name'],['Email','email'],['Business','business'],['Brand name','brand'],['Requested date','deadline'],['Business details','description'],['Design direction','direction'],['Approved text','copy'],['References','references']];
+    review.textContent = fields.map(([label,key]) => label+': '+(data.get(key) || 'Not provided')).join('\n')+'\nPrice: '+price.textContent;
+  };
+  form.addEventListener('input', updateReview);
+  service.addEventListener('change', updateReview);
+  rush.addEventListener('change', updateReview);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(form);

@@ -5,9 +5,10 @@
   <title>Send a design brief | CREOVATE DesignHub</title>
   <meta name="description" content="Tell CREOVATE what your design project needs.">
   <meta name="theme-color" content="#2D1457">
-  <link rel="canonical" href="https://creovate-designhub.pages.dev/brief.html">
-<link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://creovate-designhub.pages.dev/brief">
+<link rel="stylesheet" href="styles.css?v=pricing-one">
   <script>document.documentElement.classList.add('auth-pending')</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Send a design brief | CREOVATE DesignHub"><meta property="og:description" content="Tell CREOVATE what your design project needs."><meta property="og:url" content="https://creovate-designhub.pages.dev/brief"><meta property="og:image" content="https://creovate-designhub.pages.dev/portfolio/images/18-creovate-logo-system.jpg"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="logo" href="index.html" aria-label="CREOVATE DesignHub home">CREOVATE <span>—</span><br>DesignHub</a><button class="menu-toggle" type="button" aria-label="Open website menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button><nav id="site-nav" class="site-nav" aria-label="Website menu"><a href="index.html">Home</a><a href="services.html">Services &amp; prices</a><a href="brief.html" aria-current="page">Send a brief</a><a href="portfolio.html">Our work</a><a href="how-it-works.html">Order steps</a><a href="faq.html">Help</a><a href="policies.html">Rules</a><a href="contact.html">Contact</a></nav></div></header>
@@ -15,7 +16,7 @@
 <section id="brief" class="section section-light brief-section">
       <div class="wrap narrow brief-wrap">
         <p class="eyebrow eyebrow-dark">Start your order</p>
-        <h2 data-content-text="brief_heading">Tell us what design you need.</h2>
+        <h1 data-content-text="brief_heading">Tell us what design you need.</h1>
         <p class="section-intro" data-content-text="brief_intro">Choose a service and fill in this short form. It will open WhatsApp with your details. We will confirm the price and payment there.</p>
         <form id="brief-form" class="brief-form">
           <div class="form-grid">
@@ -23,7 +24,7 @@
             <label class="form-field">Email address<input name="email" type="email" autocomplete="email" required></label>
             <label class="form-field">Business name<input name="business" type="text" required></label>
             <label class="form-field">Brand name to show on the design<input name="brand" type="text" required></label>
-            <label class="form-field">What do you need?<select name="service" required><option value="" selected disabled>Choose a service</option><option data-launch="5600" data-standard="8000" data-rush="false">Logo design</option><option data-launch="3500" data-standard="5000" data-rush="false">Flyer / poster</option><option data-launch="2800" data-standard="4000" data-rush="false">Social media post</option><option data-launch="24500" data-standard="35000" data-rush="true">Social media pack</option><option data-launch="3500" data-standard="5000" data-rush="false">Business card</option><option data-launch="42000" data-standard="60000" data-rush="true">Full brand kit</option></select></label>
+            <label class="form-field">What do you need?<select name="service" required><option value="" selected disabled>Choose a service</option><option data-slug="logo" data-launch="13500" data-standard="13500" data-rush="false">Logo design</option><option data-slug="flyer" data-launch="8500" data-standard="8500" data-rush="false">Flyer / poster</option><option data-slug="social-post" data-launch="4500" data-standard="4500" data-rush="false">Social media post</option><option data-slug="social-pack" data-launch="45000" data-standard="45000" data-rush="true">Social media pack</option><option data-slug="business-card" data-launch="6500" data-standard="6500" data-rush="false">Business card</option><option data-slug="brand-kit" data-launch="75000" data-standard="75000" data-rush="true">Full brand kit</option></select></label>
             <label class="form-field">When do you need it?<input name="deadline" type="text" placeholder="For example: this Friday"></label>
             <div class="price-summary form-field-full" aria-live="polite"><span class="price-label">Your price</span><strong id="brief-price">Choose a service</strong><span id="brief-price-note">We start after you pay the price we confirm on WhatsApp.</span></div>
             <label id="rush-option" class="rush-option form-field-full"><span><input name="rush" type="checkbox" disabled> Add faster delivery</span><small id="rush-note">Faster delivery is only available for the Social Media Pack and Full Brand Kit.</small></label>
@@ -38,6 +39,7 @@
 <div class="brief-service-hint" data-brief-service="social-pack" hidden><strong>What to send for Social media pack</strong><p>The purpose and approved text for each post, platforms, and any logo, photos or brand colours.</p><a href="services.html#service-social-pack">See package details</a></div>
 <div class="brief-service-hint" data-brief-service="business-card" hidden><strong>What to send for Business card</strong><p>Name, role, business name, approved contact details, QR link, and any logo or brand colours.</p><a href="services.html#service-business-card">See package details</a></div>
 <div class="brief-service-hint" data-brief-service="brand-kit" hidden><strong>What to send for Full brand kit</strong><p>Business name and description, audience, preferred style and colours, existing brand assets if any, and design references.</p><a href="services.html#service-brand-kit">See package details</a></div></div>
+          <section class="brief-review"><h3>Review your order</h3><p>Two reasonable revision rounds are included within the approved brief. New concepts or major changes may cost extra. Full payment must be confirmed before work begins. The delivery time starts after payment and all approved text and materials are received.</p><p id="brief-package" aria-live="polite">Choose a service to see its files and delivery time.</p><details><summary>Review your brief</summary><pre id="brief-review-text">Your details will appear here.</pre></details></section>
           <div class="brief-actions"><button class="button button-dark" type="submit">Send my brief on WhatsApp</button><p class="form-note">Your brief and email will open in WhatsApp. We will confirm the price and explain how to pay. You can send photos or files in the same chat.</p></div>
           <p id="brief-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -45,7 +47,8 @@
     </section>
   </main>
 <footer class="site-footer"><div class="wrap footer-grid"><div><a class="logo" href="index.html">CREOVATE <span>—</span><br>DesignHub</a><p>We make clear, useful designs for businesses.</p></div><div><h2>More pages</h2><p><a href="services.html">Services</a> · <a href="portfolio.html">Portfolio</a><br><a href="contact.html">Contact</a> · <a href="policies.html">Rules &amp; privacy</a></p><p><a href="https://wa.me/2348084002972" target="_blank" rel="noopener noreferrer">WhatsApp: 08084002972</a><br><a href="mailto:olanitealabij2023@gmail.com">olanitealabij2023@gmail.com</a></p></div></div><div class="wrap footer-bottom">© CREOVATE - DesignHub <span>No physical location is displayed.</span></div></footer>
-<script src="firebase-config.js"></script><script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore-compat.js"></script><script src="auth.js"></script><script src="site-access.js"></script><script src="site-content.js"></script><script src="script.js"></script>
+<script src="firebase-config.js"></script><script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore-compat.js"></script><script src="auth.js"></script><script src="site-access.js"></script><script src="site-content.js?v=pricing-one"></script><script src="service-prices.js?v=1"></script>
+<script src="script.js?v=pricing-one"></script>
 <script src="brief-service-details.js?v=1"></script>
 <script src="unique-visits.js?v=1"></script>
 </body>

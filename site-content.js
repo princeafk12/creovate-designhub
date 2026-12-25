@@ -19,7 +19,7 @@
       const value = values[element.dataset.contentText];
       if (typeof value === 'string' && value.trim()) {
         const simple = simpleText[element.dataset.contentText];
-        element.textContent = simple?.[0] === value ? simple[1] : value;
+        element.textContent = element.dataset.contentText === 'hero_title' && ['Good design for your business.','Professional design, delivered in 24 hours.'].includes(value) ? 'DESIGNS THAT MAKE YOUR BUSINESS LOOK THE PART.' : element.dataset.contentText === 'hero_copy' && value === 'Choose a design service. Tell us what you need. Send your brief on WhatsApp. We will confirm the price and how to pay before we start.' ? 'We create professional promotional designs, brand identities and social media graphics that help businesses communicate better, build recognition and attract attention.' : simple?.[0] === value ? simple[1] : value;
       }
     });
     document.querySelectorAll('[data-content-url]').forEach(element => {

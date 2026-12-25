@@ -101,12 +101,12 @@ for each row execute procedure public.handle_new_user();
 
 insert into public.site_settings (id) values (1) on conflict (id) do nothing;
 insert into public.services (slug, name, launch_price, standard_price, rush_enabled, delivery_time, description) values
-  ('logo', 'Logo design', 5600, 8000, false, '24 hours', 'One clean, custom logo from your brief.'),
-  ('flyer', 'Flyer / poster', 3500, 5000, false, '24 hours', 'A single-page promo for an event, sale or announcement.'),
-  ('social-post', 'Social media post', 2800, 4000, false, '24 hours', 'One designed graphic sized for your platform.'),
-  ('social-pack', 'Social media pack', 24500, 35000, true, '5 days', 'Ten matching posts in one consistent style.'),
-  ('business-card', 'Business card', 3500, 5000, false, '24 hours', 'A professional card to print or share digitally.'),
-  ('brand-kit', 'Full brand kit', 42000, 60000, true, '10 days', 'A complete visual identity for your business.')
+  ('logo', 'Logo design', 13500, 13500, false, '24 hours', 'One clean, custom logo from your brief.'),
+  ('flyer', 'Flyer / poster', 8500, 8500, false, '24 hours', 'A single-page promo for an event, sale or announcement.'),
+  ('social-post', 'Social media post', 4500, 4500, false, '24 hours', 'One designed graphic sized for your platform.'),
+  ('social-pack', 'Social media pack', 45000, 45000, true, '5 days', 'Ten matching posts in one consistent style.'),
+  ('business-card', 'Business card', 6500, 6500, false, '24 hours', 'A professional card to print or share digitally.'),
+  ('brand-kit', 'Full brand kit', 75000, 75000, true, '10 days', 'A complete visual identity for your business.')
 on conflict (slug) do update set
   name = excluded.name,
   launch_price = excluded.launch_price,
