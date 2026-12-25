@@ -62,7 +62,7 @@
   if (servicesError) {
     setStatus('#services-status', servicesError.message, true);
   } else if (editor) {
-    editor.innerHTML = (services || []).map(item => `<fieldset class="service-editor" data-slug="${escape(item.slug)}"><legend>${escape(item.name)}</legend><label>Public price (NGN)<input data-field="launch_price" type="number" min="0" value="${Number(item.launch_price)}" required></label><label>Delivery time<input data-field="delivery_time" type="text" value="${escape(item.delivery_time)}"></label><label class="check-row">Rush available<input data-field="rush_enabled" type="checkbox" ${item.rush_enabled ? 'checked' : ''}></label><label>Description<textarea data-field="description" rows="2">${escape(item.description)}</textarea></label></fieldset>`).join('');
+    editor.innerHTML = (services || []).map(item => `<fieldset class="service-editor" data-slug="${escape(item.slug)}"><legend>${escape(item.name)}</legend><label>Service name<input data-field="name" type="text" maxlength="100" value="${escape(item.name)}" required></label><label>Public price (NGN)<input data-field="launch_price" type="number" min="0" value="${Number(item.launch_price)}" required></label><label>Delivery time<input data-field="delivery_time" type="text" value="${escape(item.delivery_time)}"></label><label class="check-row">Rush available<input data-field="rush_enabled" type="checkbox" ${item.rush_enabled ? 'checked' : ''}></label><label>Description<textarea data-field="description" rows="2">${escape(item.description)}</textarea></label></fieldset>`).join('');
   }
 
   document.querySelector('#save-services')?.addEventListener('click', async () => {
@@ -92,24 +92,6 @@
     const result = await db.from('site_settings').update({content, updated_at: new Date().toISOString()}).eq('id', 1);
     setStatus('#content-status', result.error ? `${result.error.message} If content is missing, run phase-5-admin-content-password-migration.sql first.` : 'Website content saved. Refresh the public website to see it.', Boolean(result.error));
   });
-
-  const visitSummary = document.querySelector('#visit-summary');
-  const refreshVisits = async () => {
-    if (!visitSummary) return;
-    visitSummary.textContent = 'Loading page views…';
-    try {
-      const {data: sessionData} = await db.auth.getSession();
-      const token = sessionData.session?.access_token;
-      if (!token) throw new Error('Please log in again to see page views.');
-      const response = await fetch('/api/admin/monitoring?view=visits', {headers:{authorization:'Bearer '+token},cache:'no-store'});
-      const body = await response.json();
-      if (!response.ok || !body.visits) throw new Error('Page views could not be loaded. Try again later.');
-      const n = value => Number(value || 0).toLocaleString('en-NG');
-      visitSummary.innerHTML = '<p><strong>Today</strong> · '+n(body.visits.today)+' page views</p><p><strong>Last 7 days</strong> · '+n(body.visits.week)+' page views</p><p><strong>Last 30 days</strong> · '+n(body.visits.month)+' page views</p>';
-    } catch (error) { visitSummary.textContent = error.message; }
-  };
-  document.querySelector('#refresh-visits')?.addEventListener('click', refreshVisits);
-  refreshVisits();
 
   const renderOrders = (box, orders, error, emptyText = 'No saved orders yet.') => {
     if (!box) return;
