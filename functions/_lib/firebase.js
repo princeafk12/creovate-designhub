@@ -89,6 +89,32 @@ function documentFromFirestore(document) {
   return {id, ...Object.fromEntries(Object.entries(document.fields || {}).map(([key, value]) => [key, fromFirestoreValue(value)]))};
 }
 
+// Record a browser once per Lagos calendar day. Both writes commit together.
+export async function recordDailyVisit(env, day, visitorId) {
+  const project = encodeURIComponent(env.FIREBASE_PROJECT_ID || 'creovate-designhub');
+  const parent = 'projects/'+project+'/databases/(default)/documents';
+  const writes = [
+    {
+      update: {name: parent+'/site_daily_visitors/'+day+'_'+visitorId, fields: {day: {stringValue: day}}},
+      currentDocument: {exists: false}
+    },
+    {
+      update: {name: parent+'/site_unique_visit_days/'+day, fields: {day: {stringValue: day}}},
+      updateMask: {fieldPaths: ['day']},
+      updateTransforms: [{fieldPath: 'visitors', increment: {integerValue: '1'}}]
+    }
+  ];
+  const response = await fetch(firestoreCollectionUrl(env).replace(':runQuery', ':commit'), {
+    method: 'POST',
+    headers: {'content-type': 'application/json', authorization: 'Bearer '+await adminAccessToken(env)},
+    body: JSON.stringify({writes})
+  });
+  if (response.ok) return;
+  const body = await response.json().catch(() => ({}));
+  if (['ALREADY_EXISTS', 'FAILED_PRECONDITION'].includes(body.error?.status)) return;
+  throw new Error('Daily visit could not be saved.');
+}
+
 export async function firestoreAdminGet({env, collection, documentId}) {
   const result = await firestoreAdminGetWithMeta({env, collection, documentId});
   return result?.data || null;
