@@ -14,10 +14,11 @@
   };
   const describe = item => {
     const detail = window.CREOVATE_PORTFOLIO_DETAILS?.[item.image?.slice(0,2)] || window.CREOVATE_PORTFOLIO_DETAILS?.[item.title];
-    const title = ({'06-ramadan-fasting-soul.jpg':'Ramadan Day 13 campaign','08-talent-flyer.jpg':'Assistant General Secretary election poster'}[item.image] || item.title);
+    const title = ({'06-ramadan-fasting-soul.jpg':'Ramadan Day 13 campaign','08-talent-flyer.jpg':'Assistant General Secretary election poster','10-righteous-school.jpg':'Righteous Scholars School recruitment flyer'}[item.image] || item.title);
+    const category = item.title === 'Transitional Conference' ? 'Flyers & Advertisements' : ({'19-gold-business-flyer.jpg':'Business Promotional Materials','49-riyash-couture.jpg':'Business Promotional Materials'}[item.image] || categoryNames[item.category] || item.category);
     const projectType = item.projectType || detail?.[0] || 'Design';
     const origin = item.projectType || ['CREOVATE brand material','Educational material','Education','Campus event'].includes(projectType) ? '' : 'Commission status unconfirmed';
-    return {...item, title, category:({'19-gold-business-flyer.jpg':'Business Promotional Materials','49-riyash-couture.jpg':'Business Promotional Materials'}[item.image] || categoryNames[item.category] || item.category), description:item.description || detail?.[1] || '', objective:item.objective || '', projectType, origin};
+    return {...item, title, category, description:item.description || detail?.[1] || '', objective:item.objective || '', projectType, origin};
   };
   let items = staticItems.map(describe);
   const grid = document.querySelector('#portfolio-grid');
