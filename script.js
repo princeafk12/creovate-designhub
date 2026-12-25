@@ -1,3 +1,10 @@
+// Count public page views without collecting form details or visitor IDs.
+(() => {
+  const page=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
+  if(['/', '/index', '/services', '/brief', '/portfolio', '/contact', '/faq', '/how-it-works', '/policies'].includes(page)) {
+    fetch('/api/visit',{method:'POST',keepalive:true,credentials:'omit'}).catch(()=>{});
+  }
+})();
 (() => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
