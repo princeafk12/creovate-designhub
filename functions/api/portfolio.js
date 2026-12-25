@@ -15,6 +15,9 @@ export async function onRequestGet({env}) {
         id: item.id,
         title: item.title,
         category: item.category || 'Other',
+        projectType: item.projectType || '',
+        description: item.description || '',
+        objective: item.objective || '',
         image_url: item.image_id ? `/api/portfolio/image?id=${encodeURIComponent(item.image_id)}` : item.image_url || item.image
       }));
     return json({items: published});
