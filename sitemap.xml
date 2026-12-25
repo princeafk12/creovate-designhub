@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://creovate-designhub.pages.dev/</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/services.html</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/brief.html</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/portfolio.html</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/how-it-works.html</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/faq.html</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/policies.html</loc></url>
-  <url><loc>https://creovate-designhub.pages.dev/contact.html</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/services</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/portfolio</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/how-it-works</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/about</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/contact</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/brief</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/faq</loc></url>
+  <url><loc>https://creovate-designhub.pages.dev/policies</loc></url>
 </urlset>

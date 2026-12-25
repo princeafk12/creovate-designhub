@@ -9,12 +9,12 @@
     '11-business-owners.jpg':['Campaign design for business owners.','Communicate the campaign message clearly.'],
     '19-gold-business-flyer.jpg':['Business growth promotional flyer.','Present the business message in a clear layout.'],
     '21-taste-haven-flyer.jpg':['Food campaign design for Taste Haven.','Showcase the food offer.'],
-    '13-digiflux-brand.jpg':['Self-initiated identity concept.','Explore a consistent visual identity.'],
-    '48-cb-logo.jpg':['Self-initiated logo concept.','Explore a simple logo direction.']
+    '13-digiflux-brand.jpg':['Identity concept.','Explore a consistent visual identity.'],
+    '48-cb-logo.jpg':['Logo concept.','Explore a simple logo direction.']
   };
   const describe = item => {
     const note = notes[item.image];
-    return {...item, category:categoryNames[item.category] || item.category, description:note?.[0] || item.description || '', objective:note?.[1] || item.objective || '', projectType:note && /Self-initiated/.test(note[0]) ? 'Design concept' : item.projectType || 'Project type not specified'};
+    return {...item, category:({'19-gold-business-flyer.jpg':'Business Promotional Materials','49-riyash-couture.jpg':'Business Promotional Materials'}[item.image] || categoryNames[item.category] || item.category), description:note?.[0] || item.description || '', objective:note?.[1] || item.objective || '', projectType:note && /concept/i.test(note[0]) ? 'Design concept' : item.projectType || 'Project type not specified'};
   };
   let items = staticItems.map(describe);
   const grid = document.querySelector('#portfolio-grid');
@@ -36,7 +36,7 @@
   let active = 'All work';
   let activeModalItem = null;
   const renderFilters = () => {
-    const categories = ['All work', ...new Set(items.map(item => item.category))];
+    const categories = [...new Set(['All work','Flyers & Advertisements','Logo & Brand Identity','Social Media Graphics','Business Promotional Materials',...items.map(item => item.category)])];
     filters.innerHTML = categories.map(category => `<button class="portfolio-filter${category === active ? ' is-active' : ''}" type="button" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join('');
   };
   const revealCards = () => {
@@ -55,9 +55,13 @@
   const render = () => {
     const visible = active === 'All work' ? items : items.filter(item => item.category === active);
     count.textContent = `${visible.length} selected ${visible.length === 1 ? 'piece' : 'pieces'}`;
+    if (!visible.length) {
+      grid.innerHTML = '<p class="portfolio-empty">No projects in this category yet.</p>';
+      return;
+    }
     grid.innerHTML = visible.map((item, index) => {
       const url = imageUrl(item);
-      return `<a class="portfolio-card portfolio-card-reveal" style="--portfolio-delay:${Math.min(index, 8) * 45}ms" href="${escapeHtml(url)}" data-index="${items.indexOf(item)}"><img src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}" loading="${index < 6 ? 'eager' : 'lazy'}"><span class="portfolio-card-body"><span class="portfolio-card-title">${escapeHtml(item.title)}</span><span class="portfolio-card-category">${escapeHtml(item.category)} · ${escapeHtml(item.projectType)}</span>${item.description ? `<span class="portfolio-card-note">${escapeHtml(item.description)}</span>` : ''}</span></a>`;
+      return `<a ${item.remote ? '' : 'id="project-'+escapeHtml(item.image.replace(/\.jpg$/,''))+'"'} class="portfolio-card portfolio-card-reveal" style="--portfolio-delay:${Math.min(index, 8) * 45}ms" href="${escapeHtml(url)}" data-index="${items.indexOf(item)}"><img src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}" loading="${index < 6 ? 'eager' : 'lazy'}"><span class="portfolio-card-body"><span class="portfolio-card-title">${escapeHtml(item.title)}</span><span class="portfolio-card-category">${escapeHtml(item.category)} · ${escapeHtml(item.projectType)}</span>${item.description ? `<span class="portfolio-card-note">${escapeHtml(item.description)}</span>` : ''}</span></a>`;
     }).join('');
     revealCards();
   };
@@ -110,5 +114,5 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeModal(); });
   renderFilters();
   render();
-  loadRemoteItems();
+  loadRemoteItems().then(() => { if (location.hash.startsWith("#project-")) document.getElementById(location.hash.slice(1))?.scrollIntoView(); });
 })();

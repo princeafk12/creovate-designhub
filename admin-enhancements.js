@@ -277,7 +277,10 @@
       });
       if (dataUrl.length > 850_000) throw new Error('The compressed image is still too large. Choose a smaller image.');
       setStatus('#portfolio-upload-status', 'Saving and publishing…');
-      await portfolioRequest('POST', {title, category, image_data: dataUrl});
+      await portfolioRequest('POST', {title, category, image_data: dataUrl,
+        projectType: document.querySelector('#portfolio-type')?.value || '',
+        description: document.querySelector('#portfolio-description')?.value.trim() || '',
+        objective: document.querySelector('#portfolio-objective')?.value.trim() || ''});
       portfolioForm.reset();
       setStatus('#portfolio-upload-status', 'Published. It is now visible on the public portfolio.');
       await loadPortfolioItems();

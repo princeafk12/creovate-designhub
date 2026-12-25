@@ -162,6 +162,9 @@
     if (!review) return;
     const data = new FormData(form);
     const fields = [['Service','service'],['Name','name'],['Email','email'],['Business','business'],['Brand name','brand'],['Requested date','deadline'],['Business details','description'],['Design direction','direction'],['Approved text','copy'],['References','references']];
+    Object.entries(window.CREOVATE_BRIEF_FIELDS || {}).forEach(([key,label]) => {
+      if (data.has('specific_'+key)) fields.push([label,'specific_'+key]);
+    });
     review.textContent = fields.map(([label,key]) => label+': '+(data.get(key) || 'Not provided')).join('\n')+'\nPrice: '+price.textContent;
   };
   form.addEventListener('input', updateReview);
@@ -185,6 +188,10 @@
       '', `Words and details to include:\n${data.get('copy') || 'Not specified'}`, '', `Reference link(s): ${data.get('references') || 'None'}`,
       '', 'Please confirm the final amount and send the payment link or instructions here on WhatsApp.'
     ];
+    Object.entries(window.CREOVATE_BRIEF_FIELDS || {}).forEach(([key,label]) => {
+      const value = data.get('specific_'+key);
+      if (value) lines.push(label+': '+value);
+    });
     const whatsappUrl = `https://wa.me/2348084002972?text=${encodeURIComponent(lines.join('\n'))}`;
     const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     if (whatsappWindow) whatsappWindow.opener = null;
