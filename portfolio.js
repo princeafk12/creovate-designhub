@@ -1,6 +1,5 @@
 (() => {
   const staticItems = [
-    ['01-editing-desk.jpg', 'The Editing Desk campaign', 'Flyers & campaigns'], ['02-timthreadz-fashion.jpg', 'TimThreadz fashion campaign', 'Flyers & campaigns'], ['03-creovate-flyer.jpg', 'CREOVATE Digital Space flyer', 'Flyers & campaigns'], ['04-riyash-couture.jpg', 'Riyash Couture campaign', 'Flyers & campaigns'], ['05-ramadan-day12.jpg', 'Ramadan Day 12 campaign', 'Flyers & campaigns'], ['06-ramadan-fasting-soul.jpg', 'Feed a Fasting Soul campaign', 'Flyers & campaigns'], ['07-ramadan-day14.jpg', 'Ramadan Day 14 campaign', 'Flyers & campaigns'], ['08-talent-flyer.jpg', 'Talent campaign poster', 'Flyers & campaigns'], ['09-sr-brand-mockup.jpg', 'SR brand mockup', 'Brand identity'], ['10-righteous-school.jpg', 'Righteous School campaign', 'Education'], ['11-business-owners.jpg', 'Business Owners campaign', 'Flyers & campaigns'], ['12-resumption-class.jpg', 'Class resumption campaign', 'Education'], ['13-digiflux-brand.jpg', 'Digiflux identity concept', 'Brand identity'], ['14-campus-resumption.jpg', 'Campus resumption campaign', 'Education'], ['15-editing-desk-video.jpg', 'The Editing Desk video campaign', 'Flyers & campaigns'], ['16-creovate-brand-grid.jpg', 'CREOVATE brand grid', 'Brand identity'], ['17-creovate-brand-story.jpg', 'CREOVATE brand story', 'Brand identity'], ['18-creovate-logo-system.jpg', 'CREOVATE logo system', 'Brand identity'], ['19-gold-business-flyer.jpg', 'Business growth flyer', 'Flyers & campaigns'], ['20-timthreadz-flyer.jpg', 'TimThreadz promotional flyer', 'Flyers & campaigns'], ['21-taste-haven-flyer.jpg', 'Taste Haven food campaign', 'Flyers & campaigns'], ['22-creovate-brand-board.jpg', 'CREOVATE brand board', 'Brand identity'], ['23-chatgpt-side-hustle.jpg', 'ChatGPT Side Hustle Course', 'Digital products'], ['24-lautech-resumption.jpg', 'LAUTECH resumption campaign', 'Education'], ['25-affiliate-rescue.jpg', 'Affiliate Rescue Playbook', 'Digital products'], ['26-creovate-mockup.jpg', 'CREOVATE stationery mockup', 'Brand identity'], ['27-brand-words.jpg', 'Brand words system', 'Brand identity'], ['28-brand-statement.jpg', 'CREOVATE brand statement', 'Brand identity'], ['29-mobile-mockup.jpg', 'CREOVATE mobile mockup', 'Brand identity'], ['30-laptop-mockup.jpg', 'CREOVATE laptop mockup', 'Brand identity'], ['31-brand-board-dark.jpg', 'Dark brand board', 'Brand identity'], ['32-visual-system.jpg', 'CREOVATE visual system', 'Brand identity'], ['33-strategy-design.jpg', 'Strategy and design campaign', 'Brand identity'], ['34-customers-quality.jpg', 'Customers and quality campaign', 'Brand identity'], ['35-design-board.jpg', 'CREOVATE design board', 'Brand identity'], ['36-afos-logo.jpg', 'AFOS Stitches & Clothing logo', 'Brand identity'], ['37-creovate-business-class.jpg', 'CREOVATE free business class', 'Digital products'], ['38-afos-clothing.jpg', 'AFOS Clothing & Stitches campaign', 'Flyers & campaigns'], ['39-job-application.jpg', 'Job application workshop', 'Education'], ['40-success-examinations.jpg', 'Success in your examinations', 'Education'], ['41-wednesday-alushroh.jpg', 'Wednesday Al-Ushroh programme', 'Education'], ['42-cheap-data-deals.jpg', 'Cheap data deals campaign', 'Flyers & campaigns'], ['43-afaq-knowledge.jpg', 'AFAQ Circle identity', 'Brand identity'], ['44-picnic-2026.jpg', 'Campus picnic campaign', 'Flyers & campaigns'], ['45-vote-campaign.jpg', 'Student election campaign', 'Flyers & campaigns'], ['46-smell-good.jpg', 'Smell Good fragrance campaign', 'Flyers & campaigns'], ['47-wednesday-alushroh-green.jpg', 'Wednesday Al-Ushroh green campaign', 'Education'], ['48-cb-logo.jpg', 'CB logo concept', 'Brand identity'], ['49-riyash-couture.jpg', 'Riyash Couture service card', 'Flyers & campaigns'], ['50-start-somewhere.jpg', 'Start Somewhere design course', 'Digital products']
   ].map(([image, title, category]) => ({image, title, category}));
   const categoryNames = {'Flyers & campaigns':'Flyers & Advertisements','Brand identity':'Logo & Brand Identity'};
   const notes = {
@@ -13,8 +12,11 @@
     '48-cb-logo.jpg':['Logo concept.','Explore a simple logo direction.']
   };
   const describe = item => {
-    const note = notes[item.image];
-    return {...item, category:({'19-gold-business-flyer.jpg':'Business Promotional Materials','49-riyash-couture.jpg':'Business Promotional Materials'}[item.image] || categoryNames[item.category] || item.category), description:note?.[0] || item.description || '', objective:note?.[1] || item.objective || '', projectType:note && /concept/i.test(note[0]) ? 'Design concept' : item.projectType || 'Project type not specified'};
+    const detail = window.CREOVATE_PORTFOLIO_DETAILS?.[item.image?.slice(0,2)] || window.CREOVATE_PORTFOLIO_DETAILS?.[item.title];
+    const title = ({'06-ramadan-fasting-soul.jpg':'Ramadan Day 13 campaign','08-talent-flyer.jpg':'Assistant General Secretary election poster'}[item.image] || item.title);
+    const projectType = item.projectType || detail?.[0] || 'Design';
+    const origin = item.projectType || ['CREOVATE brand material','Educational material','Education','Campus event'].includes(projectType) ? '' : 'Commission status unconfirmed';
+    return {...item, title, category:({'19-gold-business-flyer.jpg':'Business Promotional Materials','49-riyash-couture.jpg':'Business Promotional Materials'}[item.image] || categoryNames[item.category] || item.category), description:item.description || detail?.[1] || '', objective:item.objective || '', projectType, origin};
   };
   let items = staticItems.map(describe);
   const grid = document.querySelector('#portfolio-grid');
@@ -61,7 +63,7 @@
     }
     grid.innerHTML = visible.map((item, index) => {
       const url = imageUrl(item);
-      return `<a ${item.remote ? '' : 'id="project-'+escapeHtml(item.image.replace(/\.jpg$/,''))+'"'} class="portfolio-card portfolio-card-reveal" style="--portfolio-delay:${Math.min(index, 8) * 45}ms" href="${escapeHtml(url)}" data-index="${items.indexOf(item)}"><img src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}" loading="${index < 6 ? 'eager' : 'lazy'}"><span class="portfolio-card-body"><span class="portfolio-card-title">${escapeHtml(item.title)}</span><span class="portfolio-card-category">${escapeHtml(item.category)} · ${escapeHtml(item.projectType)}</span>${item.description ? `<span class="portfolio-card-note">${escapeHtml(item.description)}</span>` : ''}</span></a>`;
+      return `<a ${item.remote ? '' : 'id="project-'+escapeHtml(item.image.replace(/\.jpg$/,''))+'"'} class="portfolio-card portfolio-card-reveal" style="--portfolio-delay:${Math.min(index, 8) * 45}ms" href="${escapeHtml(url)}" data-index="${items.indexOf(item)}"><img src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}" loading="${index < 6 ? 'eager' : 'lazy'}"><span class="portfolio-card-body"><span class="portfolio-card-title">${escapeHtml(item.title)}</span><span class="portfolio-card-category">${escapeHtml([item.category,item.projectType,item.origin].filter(Boolean).join(' · '))}</span>${item.description ? `<span class="portfolio-card-note">${escapeHtml(item.description)}</span>` : ''}</span></a>`;
     }).join('');
     revealCards();
   };
@@ -70,7 +72,7 @@
     modalImage.src = imageUrl(item);
     modalImage.alt = item.title;
     modalTitle.textContent = item.title;
-    modalCategory.textContent = [item.category, item.projectType, item.description, item.objective && "Design goal: "+item.objective].filter(Boolean).join(" · ");
+    modalCategory.textContent = [item.category, item.projectType, item.origin, item.description, item.objective && "Design goal: "+item.objective].filter(Boolean).join(" · ");
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     close.focus();

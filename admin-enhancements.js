@@ -63,7 +63,7 @@
   if (servicesError) {
     setStatus('#services-status', servicesError.message, true);
   } else if (editor) {
-    editor.innerHTML = (services || []).map(item => `<fieldset class="service-editor" data-slug="${escape(item.slug)}"><legend>${escape(item.name)}</legend><label>Service name<input data-field="name" type="text" maxlength="100" value="${escape(item.name)}" required></label><label>Public price (NGN)<input data-field="launch_price" type="number" min="0" value="${Number(item.launch_price)}" required></label><label>Delivery time<input data-field="delivery_time" type="text" value="${escape(item.delivery_time)}"></label><label class="check-row">Rush available<input data-field="rush_enabled" type="checkbox" ${item.rush_enabled ? 'checked' : ''}></label><label>Description<textarea data-field="description" rows="2">${escape(item.description)}</textarea></label></fieldset>`).join('');
+    editor.innerHTML = (services || []).map(item => `<fieldset class="service-editor" data-slug="${escape(item.slug)}"><legend>${escape(item.name)}</legend><label>Service name<input data-field="name" type="text" maxlength="100" value="${escape(item.name)}" required></label><label>Public price (NGN)<input data-field="launch_price" type="number" min="0" value="${Number(item.launch_price)}" required></label><label>Delivery time<input data-field="delivery_time" type="text" value="${escape(item.delivery_time)}"></label><label class="check-row">Rush available<input data-field="rush_enabled" type="checkbox" disabled> <small>Temporarily unavailable</small></label><label>Description<textarea data-field="description" rows="2">${escape(item.description)}</textarea></label></fieldset>`).join('');
   }
 
   document.querySelector('#save-services')?.addEventListener('click', async () => {
@@ -74,7 +74,7 @@
         launch_price: Number(read('launch_price').value),
         standard_price: Number(read('launch_price').value),
         delivery_time: read('delivery_time').value,
-        rush_enabled: read('rush_enabled').checked,
+        rush_enabled: false,
         description: read('description').value,
         updated_at: new Date().toISOString()
       }).eq('slug', serviceEditor.dataset.slug);

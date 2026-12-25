@@ -3,7 +3,6 @@
   if (!cards.length) return;
 
   const formatNaira = value => `₦${Number(value).toLocaleString('en-NG')}`;
-  const rushPrices = {'social-pack': 31850, 'brand-kit': 54600};
 
   const render = services => {
     cards.forEach(card => {
@@ -22,9 +21,7 @@
       if (title && item.name) title.textContent = item.name;
 
       const rush = card.querySelector('.rush');
-      if (rush && item.rush_enabled && rushPrices[item.slug]) {
-        rush.innerHTML = `Fast delivery price: ${formatNaira(rushPrices[item.slug])} <span>(ask us to confirm the time)</span>`;
-      } else if (rush) rush.remove();
+      if (rush) rush.textContent = 'Fast delivery is temporarily unavailable.';
     });
   };
 

@@ -51,7 +51,6 @@
   const rushOption = document.querySelector('#rush-option');
   const status = document.querySelector('#brief-status');
   const formatNaira = value => `₦${Number(value).toLocaleString('en-NG')}`;
-  const RUSH_PRICES = {'social-pack': 31850, 'brand-kit': 54600};
   const applySiteContent = content => {
     const values = content && typeof content === 'object' ? content : {};
     document.querySelectorAll('[data-content-text]').forEach(element => {
@@ -94,14 +93,11 @@
     const summary = document.querySelector("#brief-package");
     if (summary && pack) summary.textContent = selected.name+" · "+formatNaira(selected.launch_price)+" · "+(selected.delivery_time || pack.time)+" after payment and materials. "+pack.files;
     const base = Number(selected.launch_price);
-    const rushAvailable = Boolean(selected.rush_enabled && RUSH_PRICES[selected.slug]);
-    rush.disabled = !rushAvailable;
-    if (!rushAvailable) rush.checked = false;
-    rushOption.classList.toggle('is-available', rushAvailable);
-    const rushPrice = RUSH_PRICES[selected.slug] || base;
-    const current = rush.checked ? rushPrice : base;
-    price.textContent = formatNaira(current);
-    priceNote.textContent = rushAvailable ? `Service price: ${formatNaira(base)}. Fast delivery price: ${formatNaira(rushPrice)}.` : 'We start after you pay the price we confirm on WhatsApp.';
+    rush.disabled = true;
+    rush.checked = false;
+    rushOption.hidden = !['social-pack','brand-kit'].includes(selected.slug);
+    price.textContent = formatNaira(base);
+    priceNote.textContent = 'We start after you pay the price we confirm on WhatsApp.';
   };
 
   const applyPublicSettings = () => {
@@ -169,7 +165,9 @@
     Object.entries(window.CREOVATE_BRIEF_FIELDS || {}).forEach(([key,label]) => {
       if (data.has('specific_'+key)) fields.push([label,'specific_'+key]);
     });
-    review.textContent = fields.map(([label,key]) => label+': '+(data.get(key) || 'Not provided')).join('\n')+'\nPrice: '+price.textContent;
+    const selected = selectedService();
+    const time = selected && (selected.delivery_time || window.CREOVATE_PRICES.packages[selected.slug]?.time);
+    review.textContent = fields.map(([label,key]) => label+': '+(data.get(key) || 'Not provided')).join('\n')+'\nPrice: '+price.textContent+(time ? '\nEstimated delivery: '+time+' after payment and approved materials' : '');
   };
   form.addEventListener('input', updateReview);
   service.addEventListener('change', updateReview);
@@ -180,13 +178,14 @@
     const selected = selectedService();
     if (!selected) return;
     const currentBase = Number(selected.launch_price);
-    const rushSelected = Boolean(data.get('rush')) && selected.rush_enabled;
-    const currentPrice = rushSelected ? (RUSH_PRICES[selected.slug] || currentBase) : currentBase;
+    const currentPrice = currentBase;
+    const delivery = selected.delivery_time || window.CREOVATE_PRICES.packages[selected.slug]?.time;
     const lines = [
       'Hi CREOVATE - DesignHub, I want to send a design brief and arrange payment here on WhatsApp.', '',
       `Service: ${selected.name}`, `Name: ${data.get('name')}`, `Email: ${data.get('email')}`,
       `Business name: ${data.get('business')}`, `Brand name: ${data.get('brand')}`,
-      `Price for this brief: ${formatNaira(currentPrice)}${rushSelected ? ' (rush)' : ''}`,
+      `Price for this brief: ${formatNaira(currentPrice)}`,
+      `Estimated delivery: ${delivery || 'Confirm on WhatsApp'} after payment and approved materials`,
       `Deadline: ${data.get('deadline') || 'Not specified'}`,
       '', `About the business or brand:\n${data.get('description')}`, '', `How I want it to look:\n${data.get('direction')}`,
       '', `Words and details to include:\n${data.get('copy') || 'Not specified'}`, '', `Reference link(s): ${data.get('references') || 'None'}`,
