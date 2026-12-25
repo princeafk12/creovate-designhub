@@ -8,11 +8,10 @@ const FALLBACK_SERVICES = {
   logo: {slug: 'logo', name: 'Logo design', launch_price: 13500, standard_price: 13500, rush_enabled: false, delivery_time: '24 hours'},
   flyer: {slug: 'flyer', name: 'Flyer / poster', launch_price: 8500, standard_price: 8500, rush_enabled: false, delivery_time: '24 hours'},
   'social-post': {slug: 'social-post', name: 'Social media post', launch_price: 4500, standard_price: 4500, rush_enabled: false, delivery_time: '24 hours'},
-  'social-pack': {slug: 'social-pack', name: 'Social media pack', launch_price: 45000, standard_price: 45000, rush_enabled: true, delivery_time: '5 days'},
+  'social-pack': {slug: 'social-pack', name: 'Social media pack', launch_price: 45000, standard_price: 45000, rush_enabled: false, delivery_time: '5 days'},
   'business-card': {slug: 'business-card', name: 'Business card', launch_price: 6500, standard_price: 6500, rush_enabled: false, delivery_time: '24 hours'},
-  'brand-kit': {slug: 'brand-kit', name: 'Full brand kit', launch_price: 75000, standard_price: 75000, rush_enabled: true, delivery_time: '10 days'}
+  'brand-kit': {slug: 'brand-kit', name: 'Full brand kit', launch_price: 75000, standard_price: 75000, rush_enabled: false, delivery_time: '10 days'}
 };
-const RUSH_PRICES = {'social-pack': 31850, 'brand-kit': 54600};
 
 const clean = (value, max = 600) => String(value ?? '').trim().slice(0, max);
 
@@ -84,8 +83,8 @@ export async function onRequestPost({request, env}) {
       const launchPrice = Number(item.launch_price);
       if (!Number.isInteger(standardPrice) || standardPrice < 0 || !Number.isInteger(launchPrice) || launchPrice < 0) return json({error: 'The selected service price is not configured correctly.'}, 503);
       const basePrice = launchPrice;
-      rushEnabled = Boolean(item.rush_enabled && RUSH_PRICES[serviceSlug]);
-      price = rush && rushEnabled ? RUSH_PRICES[serviceSlug] : basePrice;
+      rushEnabled = false;
+      price = basePrice;
       customerName = customerName || brief.name;
     }
     allocatedOrderId = orderId;
