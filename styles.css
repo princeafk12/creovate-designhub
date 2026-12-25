@@ -59,3 +59,21 @@
 @media(max-width:700px){.account-header{align-items:flex-start}.account-header-actions{gap:7px}.account-header-actions .button{font-size:13px;padding:9px 11px}.account-page-actions{align-items:stretch;flex-direction:column}.account-page-actions .button{width:100%;text-align:center}}
 .adult-confirmation{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-weight:700;line-height:1.5}.adult-confirmation input[type=checkbox]{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--purple)}.validator-form .adult-confirmation{color:#fff}
 .admin-ai-result-details{grid-column:1/-1}.admin-ai-readable{display:grid;gap:12px;margin:14px 0;color:var(--ink)}.admin-ai-readable-object{display:grid;gap:10px}.admin-ai-readable-section{padding:12px 14px;border-left:3px solid var(--glow);border-radius:8px;background:#faf8ff}.admin-ai-readable-section h4{margin:0 0 7px;color:var(--ink);font-size:15px}.admin-ai-readable-section p{margin:0;line-height:1.55;white-space:pre-wrap}.admin-ai-readable-list{display:grid;gap:8px;margin:0;padding-left:22px}.admin-ai-readable-list li{line-height:1.55;padding-left:3px}
+
+/* Service details */
+.service-comparison,.service-delivery,.brief-service-hints:not(:empty){border:1px solid #cfcfcf;border-radius:16px;background:#fff;color:#21143a;padding:18px 22px;margin:20px 0}
+.service-comparison{border-left:5px solid #6a2dff;max-width:850px}
+.service-card{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.service-card .service-description{margin:0 0 4px}
+.service-card details{border-top:1px solid #cfcfcf;border-bottom:1px solid #cfcfcf;padding:10px 0;margin:4px 0 10px}
+.service-card details summary{cursor:pointer;color:#2d1457;font-weight:750}
+.service-card details h4{font-size:1rem;margin:12px 0 3px;color:#2d1457}
+.service-card details ul,.service-delivery ul{padding-left:20px;margin:4px 0 10px}
+.service-card details p{margin:0 0 8px}
+.service-card .button{align-self:flex-start;margin-top:auto}
+.service-delivery{margin-top:28px}
+.service-delivery h3{margin:0 0 8px}
+.brief-service-hint[hidden]{display:none}
+.brief-service-hint p{margin:4px 0}
+.brief-service-hint a{color:#2d1457;text-decoration:underline}
+@media(max-width:760px){.service-comparison,.service-delivery,.brief-service-hints:not(:empty){padding:14px 16px}.service-card .button{width:100%;text-align:center}}
